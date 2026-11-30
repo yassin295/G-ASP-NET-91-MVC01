@@ -1,3 +1,5 @@
+using ECommerce.CustomMiddlewares;
+
 namespace ECommerce
 {
     public class Program
@@ -10,6 +12,7 @@ namespace ECommerce
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
+            app.UseMiddleware<RequestTimeMiddleware>();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -23,7 +26,7 @@ namespace ECommerce
             app.UseStaticFiles();
 
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(
